@@ -16,6 +16,7 @@ This project ignores the message and checks the database instead.
 | Says ok, does nothing | ok | MISMATCH |
 | Also changes another task | ok | MISMATCH |
 | Works, but reports timeout | timeout | MATCH |
+| Closes the wrong task | ok | MISMATCH |
 | Database cannot be read | ok | UNKNOWN |
 
 - **MATCH**: the task was closed and nothing else changed.
@@ -45,7 +46,7 @@ Node may print a warning that SQLite is experimental. That is expected.
 | --- | --- |
 | `src/tools.js` | Tools that behave well or badly |
 | `src/verifier.js` | Decides the verdict |
-| `src/scenarios.js` | The five situations |
+| `src/scenarios.js` | The six situations |
 | `src/database.js` | Creates and reads the database |
 | `test/verifier.test.js` | Automated tests |
 
