@@ -1,0 +1,15 @@
+{
+  "name": "verified-effect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Checks whether an AI agent's tool call really did what it claimed.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/run.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT"
+}
