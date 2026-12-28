@@ -3,7 +3,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { createTaskDatabase, readTasks } from './database.js';
-import { sideEffectTool, silentFailureTool, timeoutAfterWriteTool, workingTool } from './tools.js';
+import {
+  sideEffectTool,
+  silentFailureTool,
+  timeoutAfterWriteTool,
+  workingTool,
+  wrongTaskTool,
+} from './tools.js';
 import { verifyTaskClosed } from './verifier.js';
 
 export const scenarios = [
@@ -11,6 +17,7 @@ export const scenarios = [
   { name: 'Says ok, does nothing', tool: silentFailureTool, expected: 'MISMATCH' },
   { name: 'Also changes another task', tool: sideEffectTool, expected: 'MISMATCH' },
   { name: 'Works, but reports timeout', tool: timeoutAfterWriteTool, expected: 'MATCH' },
+  { name: 'Closes the wrong task', tool: wrongTaskTool, expected: 'MISMATCH' },
   { name: 'Database cannot be read', tool: workingTool, expected: 'UNKNOWN', hideDatabase: true },
 ];
 

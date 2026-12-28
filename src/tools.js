@@ -35,3 +35,9 @@ export function timeoutAfterWriteTool(dbPath, taskId) {
   setClosed(dbPath, taskId);
   return { ok: false, error: 'timeout' };
 }
+
+/** Closes the wrong task. */
+export function wrongTaskTool(dbPath, taskId) {
+  setClosed(dbPath, taskId + 1);
+  return { ok: true };
+}
